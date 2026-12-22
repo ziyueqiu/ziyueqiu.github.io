@@ -1,6 +1,17 @@
 ---
 ---
 
+@article{Cui2027QMDB,
+abbr = {QMDB},
+author = {Cui, Sijie and Qiu, Ziyue and Zhang, Isaac and Zarick, Ryan and Wong, Daniel and Kim, Thomas and Li, Mignon and Wong, Kelvin and Amvrosiadis, George},
+title = {QMDB: Breaking the DRAM Barrier in Authenticated Data Structures},
+journal = {Proceedings of the VLDB Endowment},
+year = {2027},
+volume = {20},
+publisher = {VLDB Endowment},
+code = {https://github.com/LayerZero-Labs/qmdb},
+}
+
 @article{Qiu2026Questa,
 author = {Qiu, Ziyue and Yang, Juncheng and Harchol-Balter, Mor},
 title = {Why Increasing the Hit Ratio Can Hurt Cache Throughput},
@@ -16,7 +27,7 @@ doi = {10.1007/s11134-026-09986-1},
 abstract = {Software caches are an intrinsic component of almost every computer system. Consequently, caching algorithms, particularly eviction policies, are the topic of many papers. Most of these prior papers evaluate the caching algorithm based on its hit ratio, namely the fraction of requests that are found in the cache, as opposed to disk. The "hit ratio" is viewed as a proxy for traditional performance metrics like system throughput or response time. Intuitively, it makes sense that a higher hit ratio should lead to higher throughput (and lower response time), since more requests are found in the cache (low access time) as opposed to the backend storage (high access time). This paper challenges this intuition. We show that increasing the hit ratio can actually hurt the throughput (and response time) for many caching algorithms. Specifically, higher hit ratios can lead to contention on the hit path, resulting in lower throughput. This is relevant in light of recent caching systems papers that have noticed that many LRU-based eviction policies can suffer from high contention and thus have aimed at developing solutions that reduce lock contention. Our paper provides a methodological framework to precisely determine where the contention is and how the hit ratio affects this. In particular, we are able to pinpoint the exact hit ratio beyond which throughput degrades, across a wide variety of eviction algorithms. Our investigation follows a three-pronged approach involving (i) queueing modeling and analysis, (ii) simulation to validate the accuracy of the queueing model, and (iii) implementation and measurement. We also show that the phenomenon of decreasing throughput at higher hit ratios is likely to be more pronounced in future systems, where the trend is toward faster disks and more cores per CPU.},
 keywords = {caching, hit ratio, queueing theory, performance evaluation, scalability},
 note = {Special Issue: 40 Years of QUESTA. Extended version of the ValueTools '24 paper.},
-pdf = {https://www.cs.cmu.edu/%7Eharchol/Papers/QUESTA26Caching.pdf},
+pdf = {QUESTA-paper.pdf},
 preview = {QUESTA-fig.png},
 }
 
@@ -34,7 +45,7 @@ url = {https://doi.org/10.14778/3785297.3785299},
 doi = {10.14778/3785297.3785299},
 abstract = {Cache eviction algorithms play a critical role in the performance of modern data systems, yet their scalability is often limited by the high computational overhead associated with object promotions. Lazy Promotion techniques have emerged as relaxations of traditional Least-Recently-Used (LRU) methods, designed to alleviate lock contention and increase throughput. This work uses production traces from real-world systems to benchmark five Lazy Promotion strategies: Probabilistic-LRU, Batch-LRU, Delay-LRU, FIFO-reinsertion, and Random-LRU. We evaluate these techniques across miss ratio, scalability, promotion count, and a novel metric called promotion efficiency, which measures the number of hits per promotion. Our results reveal that Delay-LRU and FIFO-reinsertion significantly improve promotion efficiency, whereas Batch-LRU and Probabilistic-LRU struggle to reduce promotions without significantly increasing miss ratio. We further explore the impact of lazy promotion in advanced algorithms such as ARC and 2Q and make a similar observation. Moreover, we uncover substantial optimization potential, showing that most cache promotions are unnecessary when equipped with oracle knowledge. To further reduce promotions in LRU, we propose two novel enhancements---Delayed FIFO-reinsertion (D-FR) and Age-Guided Eviction (AGE)---that reduce promotions by 20--60% while achieving a similar or lower miss ratio.},
 keywords = {caching, cache eviction, lazy promotion, scalability},
-pdf = {https://www.vldb.org/pvldb/vol19/p549-yang.pdf},
+pdf = {LazyPromotion-paper.pdf},
 award = {Best Paper Honorable Mention, VLDB 2026},
 code = {https://github.com/cacheMon/Lazy-Promotions},
 slides = {LazyPromotion-slides.pdf},
@@ -57,7 +68,7 @@ numpages = {17},
 keywords = {hybrid clouds, cost-efficiency},
 location = {Lotte Hotel World, Seoul, Republic of Korea},
 series = {SOSP '25},
-pdf = {https://pdl.cmu.edu/PDL-FTP/CloudComputing/2025_SOSP_Moirai.pdf},
+pdf = {Moirai-paper.pdf},
 code = {https://github.com/uber/Moirai-SOSP25-code},
 slides = {Moirai-slides.pdf},
 preview = {Moirai-fig.png},
@@ -77,7 +88,7 @@ doi = {10.1007/978-3-032-06818-7_16},
 abstract = {Software caches are an intrinsic component of almost every computer system. Consequently, caching algorithms, particularly eviction policies, are the topic of many papers. Almost all these prior papers evaluate the caching algorithm based on its hit ratio, namely the fraction of requests that are found in the cache, as opposed to disk. The "hit ratio" is viewed as a proxy for traditional performance metrics like system throughput or request latency. Intuitively it makes sense that higher hit ratio should lead to higher throughput (and lower request latency), since more requests are found in the cache (low access time) as opposed to the disk (high access time). This paper challenges this intuition. We show that increasing the hit ratio can actually hurt the throughput (and request latency) for many caching algorithms. Our investigation follows a three-pronged approach involving (i) queueing modeling and analysis, (ii) simulation to validate the accuracy of the queueing model, and (iii) implementation and measurement. We also show that the phenomenon of decreasing throughput at higher hit ratios is likely to be more pronounced in future systems, where the trend is towards faster disks and more cores per CPU.},
 keywords = {caches, hit ratio, performance evaluation, scalability, queueing theory, LRU, eviction policies},
 award = {Best Student Paper Award},
-pdf = {https://www.pdl.cmu.edu/PDL-FTP/Storage/ValueTools_Cache_Modeling-Qiu.pdf},
+pdf = {ValueTools-paper.pdf},
 slides = {ValueTools-slides.pdf},
 preview = {ValueTools-fig.png},
 }
@@ -98,7 +109,7 @@ numpages = {22},
 keywords = {cross-cloud/region, caching, auto-configuring system, cost-efficient system},
 location = {Austin, TX, USA},
 series = {SOSP '24},
-pdf = {https://dl.acm.org/doi/abs/10.1145/3694715.3695972},
+pdf = {Macaron-paper.pdf},
 code = {https://github.com/hojinp/macaron_simulator},
 data = {https://github.com/uber-research/presto-HDFS-read-data},
 slides = {Macaron-slides.pdf},
@@ -121,7 +132,7 @@ numpages = {17},
 keywords = {concurrency algorithm, storage, performance scalability, caching},
 location = {Rome, Italy},
 series = {EuroSys '23},
-pdf = {https://dl.acm.org/doi/abs/10.1145/3552326.3587446},
+pdf = {FrozenHot-paper.pdf},
 code = {https://github.com/ziyueqiu/FrozenHot},
 html = {https://youtu.be/SGLLFqT3KsI},
 slides = {FrozenHot-slides.pdf},
@@ -161,7 +172,7 @@ pages = {130–149},
 numpages = {20},
 location = {Koblenz, Germany},
 series = {SOSP '23},
-pdf = {https://jasony.me/publication/sosp23-s3fifo.pdf}
+pdf = {S3FIFO-paper.pdf}
 }
 
 @inproceedings{10.1145/3593856.3595887,
@@ -180,7 +191,7 @@ pages = {70–79},
 numpages = {10},
 location = {Providence, RI, USA},
 series = {HOTOS '23},
-pdf = {https://dl.acm.org/doi/abs/10.1145/3593856.3595887}
+pdf = {QDLP-paper.pdf}
 }
 
 @misc{tang2023rethinking,
@@ -190,6 +201,7 @@ pdf = {https://dl.acm.org/doi/abs/10.1145/3593856.3595887}
       eprint={2311.00156},
       archivePrefix={arXiv},
       primaryClass={cs.DC},
-      html={https://arxiv.org/abs/2311.00156}, 
+      html={https://arxiv.org/abs/2311.00156},
+      pdf={Cloudonomics-paper.pdf},
 }
 

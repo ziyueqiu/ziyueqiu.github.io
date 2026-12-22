@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# bin/site preview   live preview at http://127.0.0.1:4000
+# bin/site build     production build into _site
+# bin/site publish   build the committed main branch, push main and gh-pages
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PATH="/opt/homebrew/opt/ruby@3.2/bin:$PATH" LANG=en_US.UTF-8
+
+case "${1:-}" in
+  preview)
+    exec bundle exec jekyll serve --host 127.0.0.1 --port 4000 --livereload
+    ;;
+  build)
+    JEKYLL_ENV=production bundle exec jekyll build
+    ;;
+  publish)
+    [[ "$(git branch --show-current)" == main ]] || { echo "Switch to main first."; exit 1; }
+    [[ -z "$(git status --porcelain)" ]] || { echo "Commit your changes first:"; git status --short; exit 1; }
+    git fetch -q origin
+    git merge-base --is-ancestor origin/main HEAD || { echo "origin/main has commits you do not have; run git pull."; exit 1; }
+    JEKYLL_ENV=production bundle exec jekyll build
+    [[ -s _site/index.html ]] || { echo "Build produced no index.html."; exit 1; }
+
+    # Work in a separate checkout, so this folder is never touched.
+    tmp="$(mktemp -d)"
+    trap 'git worktree remove --force "$tmp/pages" 2>/dev/null || true; rmdir "$tmp" 2>/dev/null || true' EXIT
+    git worktree add -q --detach "$tmp/pages" origin/gh-pages
+    rsync -a --delete --exclude=.git --exclude=CNAME _site/ "$tmp/pages/"
+    touch "$tmp/pages/.nojekyll"
+    git -C "$tmp/pages" add -fA
+    if git -C "$tmp/pages" diff --cached --quiet; then
+      echo "Site output unchanged."
+    else
+      git -C "$tmp/pages" commit -q -m "$(git log -1 --pretty=%s) [ci skip]"
+    fi
+    git -C "$tmp/pages" diff --stat origin/gh-pages HEAD | tail -1
+    [[ "${2:-}" == --dry-run ]] && { echo "Dry run: nothing pushed."; exit 0; }
+    git push origin main
+    git -C "$tmp/pages" push origin HEAD:gh-pages
+    echo "Published. https://ziyueqiu.github.io updates in a minute or two."
+    ;;
+  *)
+    sed -n '2,4p' "$0"; exit 1
+    ;;
+esac
